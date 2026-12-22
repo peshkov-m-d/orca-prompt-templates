@@ -1,5 +1,7 @@
 # Prompt Shelf
 
+![A prompt card dragged from the Prompt Shelf panel into a terminal](media/cover.png)
+
 Reusable prompt templates for [Orca](https://orca.dev): a panel in the right sidebar (lightbulb icon), also opened by the **Prompts** button in the status bar.
 
 - **Click** a card to insert it into the terminal you have open. On a split screen it goes to the focused pane.

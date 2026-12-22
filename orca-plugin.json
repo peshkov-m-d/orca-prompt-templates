@@ -2,10 +2,19 @@
   "manifestVersion": 2,
   "id": "prompt-shelf",
   "name": "Prompt Shelf",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Reusable prompt templates in the sidebar: click one to put it in the active terminal session, or drag it into a chat. Never presses Enter for you. macOS.",
   "license": "MIT",
   "repository": "https://github.com/peshkov-m-d/orca-prompt-templates",
+  "icon": "media/icon.png",
+  "cover": { "path": "media/cover.png", "alt": "Illustration: a prompt card dragged from the Prompt Shelf panel into a terminal" },
+  "screenshots": [
+    {
+      "path": "media/panel.png",
+      "alt": "Three views of the panel: the list of prompts, a prompt opened on hover, and the form for a new prompt",
+      "caption": "Click to insert, hover to read, write your own"
+    }
+  ],
   "engines": { "orca": ">=1.4.300" },
   "execution": "trusted-worker",
   "pluginApi": 1,
