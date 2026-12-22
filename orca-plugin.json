@@ -1,0 +1,26 @@
+{
+  "manifestVersion": 2,
+  "id": "prompt-shelf",
+  "name": "Промпты",
+  "version": "0.1.1",
+  "description": "Полка заготовок промптов: перетащите или кликните, и текст окажется в активной сессии Claude или в чате бота.",
+  "engines": { "orca": ">=1.4.300" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      { "id": "prompts", "title": "Промпты", "icon": "lightbulb", "entry": "src/panel.html", "whenHidden": "keep" }
+    ],
+    "commands": [{ "id": "open", "title": "Промпты: открыть панель" }],
+    "statusBarItems": [
+      { "id": "open", "text": "Промпты", "icon": "lightbulb", "tooltip": "Открыть панель промптов", "alignment": "left", "command": "open" }
+    ]
+  },
+  "capabilities": [
+    { "kind": "storage:own" },
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "terminal:send" }
+  ]
+}

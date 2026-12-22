@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Промпты</title>
+    <link rel="stylesheet" href="./panel.css" />
+  </head>
+  <body>
+    <header>
+      <input id="search" type="search" placeholder="Поиск" aria-label="Поиск промптов" />
+      <button id="add" class="primary" type="button">Новый</button>
+    </header>
+    <form id="editor" hidden>
+      <input id="title" maxlength="120" placeholder="Название" aria-label="Название" required />
+      <textarea id="text" maxlength="20000" rows="9" placeholder="Текст промпта" aria-label="Текст промпта" required></textarea>
+      <div class="row">
+        <button class="primary" type="submit">Сохранить</button>
+        <button id="cancel" type="button">Отмена</button>
+      </div>
+    </form>
+    <section id="chooser" hidden aria-label="Куда вставить"></section>
+    <ul id="list"></ul>
+    <p id="empty" hidden></p>
+    <p id="status" role="status"></p>
+    <script type="module" src="./panel.ts"></script>
+  </body>
+</html>

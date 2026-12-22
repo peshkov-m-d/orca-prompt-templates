@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 10px 10px 48px; background: var(--orca-background); color: var(--orca-foreground); font: 13px/1.4 var(--orca-font-sans); }
+input, textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--orca-input); border-radius: 6px; background: transparent; color: inherit; font: inherit; }
+textarea { resize: vertical; }
+button { padding: 5px 9px; border: 1px solid var(--orca-border); border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+button:hover { background: var(--orca-accent); }
+button.primary { border-color: transparent; background: var(--orca-primary); color: var(--orca-primary-foreground); }
+:focus-visible { outline: 2px solid var(--orca-ring); outline-offset: 1px; }
+header, .row { display: flex; gap: 6px; }
+header { margin-bottom: 10px; }
+header .primary { flex: none; }
+form, #chooser { display: grid; gap: 6px; margin-bottom: 10px; padding: 8px; border: 1px solid var(--orca-border); border-radius: 8px; background: var(--orca-card); }
+#chooser button { text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+li { border: 1px solid var(--orca-border); border-radius: 8px; background: var(--orca-card); cursor: grab; }
+li:hover, li:focus-within { background: var(--orca-accent); }
+li.dragging { opacity: .5; }
+.insert { display: block; width: 100%; padding: 8px 10px; border: 0; text-align: start; cursor: inherit; }
+.insert:hover { background: none; }
+.name { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; color: var(--orca-muted-foreground); font-size: 12px; white-space: pre-line; overflow-wrap: anywhere; }
+/* Hovering (or tabbing to) a card opens the whole prompt and its actions. */
+li:hover .preview, li:focus-within .preview { -webkit-line-clamp: 12; }
+.actions { display: none; gap: 4px; padding: 0 8px 8px; }
+li:hover .actions, li:focus-within .actions { display: flex; }
+.actions button { padding: 2px 7px; font-size: 12px; }
+#empty { color: var(--orca-muted-foreground); }
+#status { position: fixed; inset: auto 10px 10px; margin: 0; padding: 6px 10px; border: 1px solid var(--orca-border); border-radius: 6px; background: var(--orca-popover); color: var(--orca-popover-foreground); }
+#status:empty { display: none; }
+#status.error { border-color: var(--orca-destructive); }
