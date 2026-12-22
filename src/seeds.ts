@@ -1,19 +1,19 @@
 /** Shown on first run only; deleting one is permanent. */
 export const SEEDS: readonly { title: string; text: string }[] = [
   {
-    title: 'Разобрать задачу',
-    text: 'Разбери задачу до написания кода.\n\nЗадача: \n\n1. Перескажи, что нужно и зачем.\n2. Найди код, который она затрагивает (path:line).\n3. Перечисли риски и открытые вопросы.\n4. Предложи план. Код не меняй, пока я не подтвержу.'
+    title: 'Break down a task',
+    text: 'Break this task down before writing any code.\n\nTask: \n\n1. Restate what is needed and why.\n2. Find the code it touches (path:line).\n3. List the risks and open questions.\n4. Propose a plan. Do not change code until I confirm.'
   },
   {
-    title: 'Ревью изменений',
-    text: 'Сделай ревью изменений этой ветки. Ищи ошибки в логике, безопасности, конкурентности и дыры в тестах.\nДля каждой находки: файл и строка, сценарий поломки, серьёзность. Стиль не комментируй. Ничего не исправляй.'
+    title: 'Review changes',
+    text: 'Review the changes on this branch. Look for bugs in logic, security and concurrency, and for gaps in tests.\nFor each finding give the file and line, how it breaks, and the severity. Skip style comments. Do not fix anything.'
   },
   {
-    title: 'Найти причину бага',
-    text: 'Найди первопричину, не лечи симптом.\n\nЧто происходит: \nЧто ожидалось: \n\nСначала воспроизведи, затем докажи причину по коду или логам и только потом предложи исправление.'
+    title: 'Find the root cause',
+    text: 'Find the root cause, do not patch the symptom.\n\nWhat happens: \nWhat I expected: \n\nReproduce it first, then prove the cause from code or logs, and only then propose a fix.'
   },
   {
-    title: 'Проверить перед сдачей',
-    text: 'Проверь результат перед сдачей: запусти тесты, линтер и проверку типов для затронутого кода и покажи вывод. Отдельно напиши, что проверить не удалось.'
+    title: 'Check before handing over',
+    text: 'Check the result before handing it over: run the tests, linter and type check for the affected code and show the output. List separately anything you could not verify.'
   }
 ]

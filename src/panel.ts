@@ -55,18 +55,18 @@ async function insert(prompt: Prompt, terminalId?: string): Promise<void> {
   if (result.status === 'choose') return choose(prompt, result.targets)
   if (result.status === 'no-terminal') {
     await orca.plugin.request('prompts.copy', { id: prompt.id })
-    return say('Это чат: текст скопирован, вставьте ⌘V или перетащите карточку в поле ввода')
+    return say('No terminal here: text copied. Paste it with ⌘V, or drag the card into the input')
   }
-  say(result.title ? `Вставлено: ${result.title}` : 'Вставлено')
+  say(result.title ? `Inserted: ${result.title}` : 'Inserted')
 }
 
 function choose(prompt: Prompt, targets: Target[]): void {
   const label = document.createElement('div')
-  label.textContent = `Куда вставить «${prompt.title}»?`
+  label.textContent = `Insert “${prompt.title}” where?`
   chooser.replaceChildren(
     label,
     ...targets.map((target) => button(target.title, () => run(() => insert(prompt, target.id)))),
-    button('Отмена', () => (chooser.hidden = true))
+    button('Cancel', () => (chooser.hidden = true))
   )
   chooser.hidden = false
   chooser.scrollIntoView({ block: 'nearest' })
@@ -88,7 +88,7 @@ async function refresh(): Promise<void> {
 
 /** The first press arms the button; no confirm(), which would block the frame. */
 function deleteButton(prompt: Prompt): HTMLButtonElement {
-  const node = button('Удалить', () => {
+  const node = button('Delete', () => {
     if (node.dataset.armed) {
       run(async () => {
         await orca.plugin.request('prompts.delete', { id: prompt.id })
@@ -97,7 +97,7 @@ function deleteButton(prompt: Prompt): HTMLButtonElement {
       return
     }
     node.dataset.armed = 'true'
-    node.textContent = 'Точно удалить?'
+    node.textContent = 'Really delete?'
   })
   return node
 }
@@ -127,7 +127,7 @@ function card(prompt: Prompt): HTMLLIElement {
   const node = document.createElement('li')
   const main = button('', () => run(() => insert(prompt)))
   main.className = 'insert'
-  main.title = 'Клик: вставить. Или перетащите в сессию.'
+  main.title = 'Click to insert, or drag into a session'
   const name = document.createElement('span')
   name.className = 'name'
   name.textContent = prompt.title
@@ -138,13 +138,13 @@ function card(prompt: Prompt): HTMLLIElement {
   const actions = document.createElement('div')
   actions.className = 'actions'
   actions.append(
-    button('Копировать', () =>
+    button('Copy', () =>
       run(async () => {
         await orca.plugin.request('prompts.copy', { id: prompt.id })
-        say('Скопировано')
+        say('Copied')
       })
     ),
-    button('Изменить', () => edit(prompt)),
+    button('Edit', () => edit(prompt)),
     deleteButton(prompt)
   )
   node.append(main, actions)
@@ -159,7 +159,7 @@ function render(): void {
   )
   list.replaceChildren(...shown.map(card))
   empty.hidden = shown.length > 0
-  empty.textContent = query ? 'Ничего не найдено' : 'Пока пусто. Нажмите «Новый».'
+  empty.textContent = query ? 'Nothing found' : 'No prompts yet. Press New.'
 }
 
 document.addEventListener('dragover', () => (dragInside = true))
@@ -179,7 +179,7 @@ editor.addEventListener('submit', (event) => {
     })
     editor.hidden = true
     await refresh()
-    say('Сохранено')
+    say('Saved')
   })
 })
 

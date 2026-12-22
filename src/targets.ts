@@ -35,10 +35,17 @@ export function visibleTerminals(layout: unknown): Target[] {
     )
     return [...panes]
       .sort((a, b) => Number(b.active === true) - Number(a.active === true))
-      .map((pane) => ({ id: pane.handle as string, title: pane.title || String(tab?.title ?? 'Терминал') }))
+      .map((pane) => ({ id: pane.handle as string, title: pane.title || String(tab?.title ?? 'Terminal') }))
   })
 }
 
 /** `readContext` may name a workspace by an id that is already a CLI selector. */
 export const workspaceSelector = (id: string): string =>
   /^(identity|folder):/.test(id) ? id : `id:${id}`
+
+type InstalledPlugin = { pluginKey: string; status: string }
+
+/** This plugin's key in `orca plugin list`: the publisher part depends on where it came from. */
+export const pluginKey = (plugins: readonly InstalledPlugin[]): string | undefined =>
+  plugins.find(({ pluginKey: key, status }) => status === 'running' && key.endsWith('.prompt-shelf'))
+    ?.pluginKey

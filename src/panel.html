@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Промпты</title>
+    <title>Prompts</title>
     <link rel="stylesheet" href="./panel.css" />
   </head>
   <body>
     <header>
-      <input id="search" type="search" placeholder="Поиск" aria-label="Поиск промптов" />
-      <button id="add" class="primary" type="button">Новый</button>
+      <input id="search" type="search" placeholder="Search" aria-label="Search prompts" />
+      <button id="add" class="primary" type="button">New</button>
     </header>
     <form id="editor" hidden>
-      <input id="title" maxlength="120" placeholder="Название" aria-label="Название" required />
-      <textarea id="text" maxlength="20000" rows="9" placeholder="Текст промпта" aria-label="Текст промпта" required></textarea>
+      <input id="title" maxlength="120" placeholder="Title" aria-label="Title" required />
+      <textarea id="text" maxlength="20000" rows="9" placeholder="Prompt text" aria-label="Prompt text" required></textarea>
       <div class="row">
-        <button class="primary" type="submit">Сохранить</button>
-        <button id="cancel" type="button">Отмена</button>
+        <button class="primary" type="submit">Save</button>
+        <button id="cancel" type="button">Cancel</button>
       </div>
     </form>
-    <section id="chooser" hidden aria-label="Куда вставить"></section>
+    <section id="chooser" hidden aria-label="Where to insert"></section>
     <ul id="list"></ul>
     <p id="empty" hidden></p>
     <p id="status" role="status"></p>

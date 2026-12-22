@@ -4,7 +4,7 @@ import type { OrcaWorkerApi } from 'orca/worker'
 import { asPaste } from './paste'
 import type { InsertResult, Prompt, Target } from './protocol'
 import { SEEDS } from './seeds'
-import { visibleTerminals, workspaceSelector } from './targets'
+import { pluginKey, visibleTerminals, workspaceSelector } from './targets'
 
 const PREFIX = 'prompt:'
 const SEEDED = 'seeded'
@@ -19,7 +19,9 @@ function fail(code: string, message: string): never {
 /** The CLI inside the Orca app that runs this worker, so versions always match. */
 function orcaCli(): string {
   const app = /^(.*?\.app)\//.exec(process.execPath)?.[1]
-  return app ? `${app}/Contents/Resources/bin/orca` : 'orca'
+  if (app) return `${app}/Contents/Resources/bin/orca`
+  // On Linux a bare `orca` is usually the GNOME screen reader.
+  return process.platform === 'linux' ? 'orca-ide' : 'orca'
 }
 
 function runOrca(args: string[], cwd?: string): Promise<string> {
@@ -31,7 +33,7 @@ function runOrca(args: string[], cwd?: string): Promise<string> {
 
 function copyToClipboard(text: string): Promise<void> {
   return new Promise((resolve, reject) => {
-    // Without a UTF-8 locale pbcopy garbles Cyrillic.
+    // Without a UTF-8 locale pbcopy garbles non-ASCII text.
     const child = spawn('/usr/bin/pbcopy', { env: { ...process.env, LC_ALL: 'en_US.UTF-8' } })
     child.on('error', reject)
     child.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`pbcopy: ${code}`))))
@@ -42,7 +44,7 @@ function copyToClipboard(text: string): Promise<void> {
 
 async function readPrompt(orca: OrcaWorkerApi, id: string): Promise<Prompt> {
   const value = await orca.storage.get(PREFIX + id)
-  if (!value) fail('invalid_params', 'Промпт не найден')
+  if (!value) fail('invalid_params', 'Prompt not found')
   return value as unknown as Prompt
 }
 
@@ -51,9 +53,9 @@ async function savePrompt(
   input: { id?: string; title: string; text: string }
 ): Promise<Prompt> {
   const title = input.title.trim()
-  if (!title || !input.text.trim()) fail('invalid_params', 'Нужны название и текст')
+  if (!title || !input.text.trim()) fail('invalid_params', 'A title and text are required')
   if (title.length > MAX_TITLE || input.text.length > MAX_TEXT) {
-    fail('invalid_params', `Не длиннее ${MAX_TITLE} (название) и ${MAX_TEXT} (текст) символов`)
+    fail('invalid_params', `At most ${MAX_TITLE} characters in the title and ${MAX_TEXT} in the text`)
   }
   const before = input.id ? await readPrompt(orca, input.id) : null
   const prompt: Prompt = {
@@ -96,7 +98,7 @@ async function focusedTerminal(cwd: string): Promise<string | undefined> {
 async function findTargets(orca: OrcaWorkerApi): Promise<Target[]> {
   const context = await orca.host.call('workspace.readContext')
   if (!context || context.terminals.length === 0) return []
-  const all = context.terminals.map(({ id, title }) => ({ id, title: title ?? 'Терминал' }))
+  const all = context.terminals.map(({ id, title }) => ({ id, title: title ?? 'Terminal' }))
   if (all.length === 1 || !context.workspaceId) return all
   try {
     const selector = workspaceSelector(context.workspaceId)
@@ -136,7 +138,7 @@ async function insertPrompt(
     terminalId: target.id,
     text: asPaste(prompt.text)
   })
-  if (!accepted) fail('action_failed', 'Терминал не принял текст')
+  if (!accepted) fail('action_failed', 'The terminal did not accept the text')
   // Leaves the caret in the session, ready for Enter. The text is already there if this fails.
   await orca.host
     .call('terminal.focus', { terminalId: target.id })
@@ -158,6 +160,11 @@ export default function activate(orca: OrcaWorkerApi): void {
   orca.panels.handle('prompts.targets', () => findTargets(orca))
   orca.panels.handle('prompts.insert', (input) => insertPrompt(orca, input))
   orca.commands.register('open', async () => {
-    await runOrca(['plugin', 'open', 'local.prompt-shelf', '--panel', 'prompts'])
+    const answer = JSON.parse(await runOrca(['plugin', 'list', '--json'])) as {
+      result?: { plugins?: { pluginKey: string; status: string }[] }
+    }
+    const key = pluginKey(answer.result?.plugins ?? [])
+    if (!key) fail('action_failed', 'Prompt Shelf is not in the plugin list')
+    await runOrca(['plugin', 'open', key, '--panel', 'prompts'])
   })
 }

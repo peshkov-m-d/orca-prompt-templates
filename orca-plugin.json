@@ -1,20 +1,22 @@
 {
   "manifestVersion": 2,
   "id": "prompt-shelf",
-  "name": "Промпты",
-  "version": "0.1.1",
-  "description": "Полка заготовок промптов: перетащите или кликните, и текст окажется в активной сессии Claude или в чате бота.",
+  "name": "Prompt Shelf",
+  "version": "0.1.2",
+  "description": "Reusable prompt templates in the sidebar: click one to put it in the active terminal session, or drag it into a chat. Never presses Enter for you. macOS.",
+  "license": "MIT",
+  "repository": "https://github.com/peshkov-m-d/orca-prompt-templates",
   "engines": { "orca": ">=1.4.300" },
   "execution": "trusted-worker",
   "pluginApi": 1,
   "main": "src/worker.ts",
   "contributes": {
     "panels": [
-      { "id": "prompts", "title": "Промпты", "icon": "lightbulb", "entry": "src/panel.html", "whenHidden": "keep" }
+      { "id": "prompts", "title": "Prompts", "icon": "lightbulb", "entry": "src/panel.html", "whenHidden": "keep" }
     ],
-    "commands": [{ "id": "open", "title": "Промпты: открыть панель" }],
+    "commands": [{ "id": "open", "title": "Prompts: Open Panel" }],
     "statusBarItems": [
-      { "id": "open", "text": "Промпты", "icon": "lightbulb", "tooltip": "Открыть панель промптов", "alignment": "left", "command": "open" }
+      { "id": "open", "text": "Prompts", "icon": "lightbulb", "tooltip": "Open the prompts panel", "alignment": "left", "command": "open" }
     ]
   },
   "capabilities": [

@@ -1,12 +1,27 @@
-# Промпты (prompt-shelf)
+# Prompt Shelf
 
-Панель заготовок промптов для Orca (правый сайдбар, значок лампочки; кнопка «Промпты» слева в статус-баре).
+Reusable prompt templates for [Orca](https://orca.dev): a panel in the right sidebar (lightbulb icon), also opened by the **Prompts** button in the status bar.
 
-- **Перетащить** карточку в поле ввода чата или бота, либо на терминал с Claude.
-- **Клик** вставляет в видимый терминал; при разделённом экране в тот, что в фокусе.
-- Enter никогда не нажимается: текст можно дополнить перед отправкой.
+- **Click** a card to insert it into the terminal you have open. On a split screen it goes to the focused pane.
+- **Drag** a card into a chat or bot input, or onto a terminal.
+- Enter is never pressed, so you can finish the text before sending it.
 
-Установить: `orca plugin install peshkov-m-d/orca-prompt-templates`. Orca покажет запрошенные доступы и команду с `--approve` для подтверждения.
+Add, edit, delete and search your own prompts in the panel. They are stored on your computer only.
 
-Обновить после правок: поднять `version`, затем `orca plugin install <эта папка>`.
-Проверки: `orca plugin validate .`, `orca plugin test .`, `npx tsc -p .`.
+## Install
+
+```sh
+orca plugin install peshkov-m-d/orca-prompt-templates
+```
+
+Orca lists the access the plugin asks for and prints the command that approves it. The plugin runs its own code and types into your terminals, so read the source first if you like.
+
+Made for macOS; not tested on Windows or Linux, where copying to the clipboard does not work.
+
+## Develop
+
+`orca plugin types .`, then `orca plugin validate .`, `orca plugin test .` and `npx tsc -p . --noEmit`.
+
+## License
+
+[MIT](LICENSE)

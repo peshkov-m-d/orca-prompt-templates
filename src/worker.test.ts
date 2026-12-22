@@ -1,6 +1,6 @@
 import { assert, mockHost, mountWorker, test } from 'orca/testing'
 import { asPaste } from './paste'
-import { visibleTerminals, workspaceSelector } from './targets'
+import { pluginKey, visibleTerminals, workspaceSelector } from './targets'
 import * as main from './worker'
 
 const oneTerminal = {
@@ -80,4 +80,15 @@ test('a workspace id that is already a selector is left alone', () => {
   assert.equal(workspaceSelector('identity:wt2:local:x'), 'identity:wt2:local:x')
   assert.equal(workspaceSelector('folder:x'), 'folder:x')
   assert.equal(workspaceSelector('repo::/w'), 'id:repo::/w')
+})
+
+test('finds its own key whoever published the installed copy', () => {
+  const plugin = (key: string, status = 'running') => ({ pluginKey: key, status })
+  const other = plugin('acme.notes')
+  assert.equal(pluginKey([other, plugin('peshkov-m-d.prompt-shelf')]), 'peshkov-m-d.prompt-shelf')
+  assert.equal(
+    pluginKey([plugin('local.prompt-shelf', 'disabled'), plugin('peshkov-m-d.prompt-shelf')]),
+    'peshkov-m-d.prompt-shelf'
+  )
+  assert.equal(pluginKey([other]), undefined)
 })
